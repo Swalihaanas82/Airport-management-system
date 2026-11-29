@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airport Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✈</span> AeroDesk</a>
+  <nav><a href="#flights">Flight information</a><a href="#admin">Administration</a></nav>
+  <span class="live"><i></i> Airport operations</span>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">AIRPORT MANAGEMENT SYSTEM</p>
+      <h1>Your journey.<br><em>In good hands.</em></h1>
+      <p class="hero-text">View flight schedules and stay informed with the latest flight and passenger status updates.</p>
+      <a class="primary-btn" href="#flights">Explore flights <span>↗</span></a>
+    </div>
+    <div class="hero-art" aria-label="Airplane illustration">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="plane">✈</div><div class="route-line"></div>
+      <span class="airport-tag tag-one">DEPARTURES</span><span class="airport-tag tag-two">ARRIVALS</span>
+      <div class="hero-stats"><div><b>01</b><small>Flight status</small></div><div><b>24/7</b><small>Information access</small></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="flights">
+    <div class="section-heading"><div><p class="eyebrow">LIVE INFORMATION</p><h2>Flight schedule</h2><p class="muted">Search by flight number, airline, source, destination or status.</p></div>
+      <button class="outline-btn" id="refreshFlights">↻ Refresh</button></div>
+    <div class="search-row"><span>⌕</span><input id="flightSearch" placeholder="Search flights, airlines or destinations..."><span class="search-hint">LIVE SEARCH</span></div>
+    <div class="table-wrap"><table><thead><tr><th>FLIGHT</th><th>AIRLINE</th><th>FROM</th><th>TO</th><th>DEPARTURE</th><th>ARRIVAL</th><th>STATUS</th></tr></thead><tbody id="flightRows"><tr><td colspan="7" class="empty">Loading flight information...</td></tr></tbody></table></div>
+    <p class="table-note">Flight status is calculated from the scheduled departure and arrival times.</p>
+  </section>
+
+  <section class="admin-section" id="admin">
+    <div class="section-heading"><div><p class="eyebrow">CONTROL CENTRE</p><h2>Administration</h2><p class="muted">Manage flight and passenger records.</p></div><span class="admin-pill">ADMIN ACCESS</span></div>
+    <div id="loginPanel" class="login-card">
+      <div><div class="lock-icon">⌑</div><h3>Administrator login</h3><p class="muted">Sign in to access record management.</p></div>
+      <form id="loginForm" class="login-form"><label>Username<input name="username" required placeholder="Enter username"></label><label>Password<input name="password" type="password" required placeholder="Enter password"></label><button class="primary-btn" type="submit">Sign in <span>→</span></button></form>
+    </div>
+    <div id="dashboard" class="dashboard hidden">
+      <div class="dashboard-top"><div><h3>Management dashboard</h3><p class="muted">Create, view, update and delete records.</p></div><button class="outline-btn" id="logoutBtn">Log out</button></div>
+      <div class="tabs"><button class="tab active" data-tab="flightAdmin">Flights</button><button class="tab" data-tab="passengerAdmin">Passengers</button></div>
+      <div id="flightAdmin" class="tab-panel">
+        <form id="flightForm" class="record-form">
+          <input type="hidden" name="id"><h4 id="flightFormTitle">Add a flight</h4>
+          <label>Flight number<input name="flight_number" required placeholder="e.g. AI 204"></label>
+          <label>Airline<input name="airline" required placeholder="Airline name"></label>
+          <label>Source<input name="source" required placeholder="Departure city"></label>
+          <label>Destination<input name="destination" required placeholder="Arrival city"></label>
+          <label>Departure time<input name="departure_time" type="datetime-local" required></label>
+          <label>Arrival time<input name="arrival_time" type="datetime-local" required></label>
+          <div class="form-actions"><button class="primary-btn" type="submit">Save flight</button><button class="text-btn" type="button" id="cancelFlightEdit">Clear</button></div>
+        </form>
+        <div class="table-wrap admin-table"><table><thead><tr><th>ID</th><th>FLIGHT</th><th>ROUTE</th><th>DEPARTURE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="adminFlightRows"></tbody></table></div>
+      </div>
+      <div id="passengerAdmin" class="tab-panel hidden">
+        <form id="passengerForm" class="record-form passenger-form">
+          <input type="hidden" name="id"><h4 id="passengerFormTitle">Add a passenger</h4>
+          <label>Flight<select name="flight_id" id="passengerFlight" required><option value="">Select flight</option></select></label>
+          <label>Passenger name<input name="name" required placeholder="Full name"></label>
+          <label>Email<input name="email" type="email" placeholder="Optional"></label>
+          <label>Phone<input name="phone" placeholder="Optional"></label>
+          <label>Seat number<input name="seat_number" placeholder="e.g. 12A"></label>
+          <div class="form-actions"><button class="primary-btn" type="submit">Save passenger</button><button class="text-btn" type="button" id="cancelPassengerEdit">Clear</button></div>
+        </form>
+        <div class="table-wrap admin-table"><table><thead><tr><th>ID</th><th>PASSENGER</th><th>FLIGHT</th><th>SEAT</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="passengerRows"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>✈ AeroDesk</span><span>Airport Management System · Academic project</span></footer>
+<div id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
